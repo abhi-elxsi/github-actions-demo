@@ -1,0 +1,38 @@
+name: C Test Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check GCC version
+        run: gcc --version
+
+      - name: Compile main program
+        run: gcc -Wall -Wextra -Werror main.c -o main
+
+      - name: Run main program
+        run: ./main
+
+      - name: Compile test program
+        run: gcc -Wall -Wextra -Werror test.c -o test
+
+      - name: Execute tests
+        run: ./test
